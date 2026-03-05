@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>
+      <label for="name">Enter your name : </label>
+      <input type="text" name="name" id="uname" />
+    </div>
+    <br>
+    <div>
+      <label for="email">Email :</label>
+      <input type="email" name="email" onblur="verifyEmail()" id="uemail" />
+      <span id="lblUemail"></span>
+    </div>
+    <br>
+    <button onclick="showName()">Submit</button>
+
+    <script>
+      function showName() {
+        let inputVal = document.getElementById("uname").value;
+        document.writeln(
+          `Name : ${inputVal.trim()}<br>number of character : ${
+            inputVal.trim().length
+          }`
+        );
+      }
+
+      function verifyEmail() {
+        let email = document.getElementById("uemail").value;
+        let lblEmail = document.getElementById("lblUemail");
+        if (email.indexOf("@") == -1) {
+          lblEmail.innerHTML = "Invalid email format"
+            .fontcolor("red")
+            .fontsize(3);
+        } else {
+          lblEmail.innerHTML = "Valid email format";
+        }
+      }
+    </script>
+  </body>
+</html>
